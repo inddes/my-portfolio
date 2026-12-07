@@ -164,7 +164,7 @@ export const contactInfo: ContactInfo = {
   linkedin: 'https://www.linkedin.com/in/indranideshmukh/',
   github: 'https://github.com/inddes',
   calendar: 'https://calendar.google.com/calendar/u/0/r',
-  availability: 'Available for projects',
+  availability: 'Open to career opportunities',
   responseTime: 'Usually responds within 24 hours'
 };
 

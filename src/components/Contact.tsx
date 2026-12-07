@@ -12,7 +12,6 @@ import {
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { contactInfo } from '../data/content';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
-import { MeetingBooking } from './MeetingBooking';
 
 let supabaseClient: SupabaseClient | null = null;
 
@@ -158,14 +157,14 @@ export function Contact() {
               Let&rsquo;s Connect
             </h2>
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl">
-              Interested in AI engineering, Generative AI applications,
-              intelligent automation or collaboration? I&rsquo;d be happy to
-              connect and discuss opportunities.
+              I&rsquo;m open to AI Engineering and Generative AI opportunities. I&rsquo;d
+              welcome the opportunity to discuss how my engineering experience
+              could contribute to your team.
             </p>
             </div>
           </div>
 
-          <div className="grid gap-8 lg:grid-cols-5 mb-12">
+          <div className="grid gap-8 lg:grid-cols-5">
             {/* Contact options */}
             <div className="lg:col-span-2 space-y-4">
               {contactOptions.map((option) => {
@@ -202,9 +201,6 @@ export function Contact() {
 
               <div className="bg-slate-900 dark:bg-slate-900 rounded-xl p-6 text-white border border-slate-800 dark:border-slate-800">
                 <p className="font-semibold mb-1 text-white">{contactInfo.availability}</p>
-                <p className="text-sm text-slate-400">
-                  {contactInfo.responseTime}
-                </p>
               </div>
             </div>
 
@@ -374,9 +370,6 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="max-w-3xl mx-auto">
-            <MeetingBooking />
-          </div>
         </div>
       </div>
     </section>
