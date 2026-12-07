@@ -140,8 +140,8 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20 bg-slate-50 dark:bg-slate-800/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="border-t border-slate-200/80 bg-slate-50 py-24 dark:border-slate-800/80 dark:bg-slate-900/40">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
         <div
           ref={ref}
           className={`transition-all duration-1000 ${
@@ -151,8 +151,10 @@ export function Contact() {
           }`}
         >
           {/* Section header */}
-          <div className="mb-12">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50 mb-4">
+          <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Get in touch</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-950 dark:text-white mb-4">
               Let&rsquo;s Connect
             </h2>
             <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl">
@@ -160,9 +162,10 @@ export function Contact() {
               intelligent automation or collaboration? I&rsquo;d be happy to
               connect and discuss opportunities.
             </p>
+            </div>
           </div>
 
-          <div className="grid lg:grid-cols-5 gap-8 mb-12">
+          <div className="grid gap-8 lg:grid-cols-5 mb-12">
             {/* Contact options */}
             <div className="lg:col-span-2 space-y-4">
               {contactOptions.map((option) => {
@@ -174,7 +177,7 @@ export function Contact() {
                     {...(option.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className="group flex items-center gap-4 p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition-all"
+                    className="group flex items-center gap-4 rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-800"
                   >
                     <div className="flex-shrink-0 p-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400 rounded-lg group-hover:bg-blue-100 dark:group-hover:bg-blue-900/30 transition-colors">
                       <Icon size={22} />
@@ -209,7 +212,7 @@ export function Contact() {
             <div className="lg:col-span-3">
               <form
                 onSubmit={handleSubmit}
-                className="bg-white dark:bg-slate-900 rounded-xl p-6 sm:p-8 border border-slate-200 dark:border-slate-700"
+                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8"
               >
                 {isSubmitted ? (
                   <div className="text-center py-12">

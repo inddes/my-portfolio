@@ -1,97 +1,65 @@
-import { User, Heart, BookOpen, Users } from 'lucide-react';
+import { User, Heart, BookOpen, Users, ArrowUpRight } from 'lucide-react';
 import { aboutContent } from '../data/content';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 
 export function About() {
   const { ref, isVisible } = useIntersectionObserver();
-
   const interests = [
     { icon: BookOpen, text: aboutContent.interests[0] },
     { icon: Heart, text: aboutContent.interests[1] },
     { icon: Users, text: aboutContent.interests[2] },
-    { icon: User, text: aboutContent.interests[3] }
+    { icon: User, text: aboutContent.interests[3] },
   ];
 
   return (
-    <section id="about" className="py-20 bg-white dark:bg-slate-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="border-t border-slate-200/80 bg-white py-24 dark:border-slate-800/80 dark:bg-slate-950">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
         <div
           ref={ref}
-          className={`transition-all duration-1000 ${
-            isVisible
-              ? 'opacity-100 translate-y-0'
-              : 'opacity-0 translate-y-10'
-          }`}
+          className={`transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}
         >
-          <div className="text-center mb-16">
-            <div className="mb-8 flex justify-center">
-              <div className="relative">
-                <img
-                  src="/hkhr-indu.webp"
-                  alt="Indrani Deshmukh - AI Automation Expert"
-                  className="w-48 h-48 rounded-full object-cover border-4 border-blue-600 dark:border-blue-400 shadow-2xl"
-                />
-                <div className="absolute inset-0 rounded-full ring-4 ring-blue-600/10 dark:ring-blue-400/10" />
-              </div>
+          <div className="mb-14 grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+            <div>
+              <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">About me</p>
+              <h2 className="max-w-xl text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl">Engineering depth behind the AI work.</h2>
             </div>
-            <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 mb-4">
-              {aboutContent.title}
-            </h2>
-            <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
-              {aboutContent.intro}
-            </p>
+            <p className="max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">{aboutContent.intro}</p>
           </div>
 
-          <div className="max-w-3xl mx-auto mb-12 space-y-4 text-center">
-            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              I am a software and automation engineer with{' '}
-              <span className="font-semibold text-slate-900 dark:text-slate-100">15+ years of experience</span>{' '}
-              building enterprise software solutions, API integrations, automation frameworks and reliable engineering systems.
-            </p>
-            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
-              I am now focused on developing Generative AI applications, intelligent workflows and production-oriented AI solutions, combining modern AI technologies with strong software engineering principles.
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-12 items-start">
-            <div className="space-y-6">
-              <div className="bg-slate-900 dark:bg-slate-900 rounded-2xl p-8 text-white border border-slate-800 dark:border-slate-800">
-              <h3 className="text-2xl font-bold mb-4 text-white">Background</h3>
-                <p className="leading-relaxed">{aboutContent.background}</p>
+          <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-8 dark:border-slate-800 dark:bg-slate-900 sm:p-10">
+              <div className="mb-8 flex items-center justify-between">
+                <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">Background</span>
+                <ArrowUpRight size={20} className="text-blue-600 dark:text-blue-400" />
               </div>
-
-              <div className="bg-slate-50 dark:bg-slate-800 rounded-2xl p-8 border border-slate-200 dark:border-slate-700">
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-4">
-                  Philosophy
-                </h3>
-                <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {aboutContent.philosophy}
-                </p>
-              </div>
-            </div>
-
-            <div className="space-y-6">
-              <div className="bg-white dark:bg-slate-900 rounded-2xl p-8 border-2 border-slate-200 dark:border-slate-700">
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-50 mb-6">
-                  Beyond the Code
-                </h3>
-                <div className="space-y-4">
-                  {interests.map((interest, index) => (
-                    <div
-                      key={index}
-                      className="flex items-start gap-4 p-4 bg-slate-50 dark:bg-slate-800 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors"
-                    >
-                      <div className="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg flex-shrink-0">
-                        <interest.icon size={20} />
-                      </div>
-                      <p className="text-slate-700 dark:text-slate-300 pt-1">
-                        {interest.text}
-                      </p>
-                    </div>
-                  ))}
+              <p className="max-w-2xl text-lg leading-relaxed text-slate-700 dark:text-slate-200">{aboutContent.background}</p>
+              <div className="mt-10 grid gap-6 border-t border-slate-200 pt-6 dark:border-slate-800 sm:grid-cols-2">
+                <div>
+                  <p className="text-3xl font-bold text-slate-950 dark:text-white">15+</p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Years in software engineering</p>
+                </div>
+                <div>
+                  <p className="text-3xl font-bold text-slate-950 dark:text-white">AI-first</p>
+                  <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Current direction and focus</p>
                 </div>
               </div>
+            </div>
 
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 dark:border-slate-800 dark:bg-slate-900 sm:p-10">
+              <span className="text-sm font-semibold uppercase tracking-[0.18em] text-slate-500 dark:text-slate-400">How I work</span>
+              <h3 className="mt-5 text-2xl font-bold tracking-tight text-slate-950 dark:text-white">Reliable by design.</h3>
+              <p className="mt-4 leading-relaxed text-slate-600 dark:text-slate-300">{aboutContent.philosophy}</p>
+              <div className="mt-8 space-y-3">
+                {interests.map((interest) => {
+                  const Icon = interest.icon;
+                  return (
+                    <div key={interest.text} className="flex items-center gap-3 border-t border-slate-200 pt-3 dark:border-slate-800">
+                      <Icon size={17} className="flex-shrink-0 text-blue-600 dark:text-blue-400" />
+                      <span className="text-sm font-medium text-slate-700 dark:text-slate-300">{interest.text}</span>
+                    </div>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

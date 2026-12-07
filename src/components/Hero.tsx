@@ -5,7 +5,8 @@ import { contactInfo } from '../data/content';
 const highlights = [
   '15+ Years of Experience',
   'Enterprise Software Engineering',
-  'Generative AI & Intelligent Applications',
+  'Automation & Reliability',
+  'Generative AI Engineering Focus',
 ];
 
 export function Hero() {
@@ -129,7 +130,7 @@ export function Hero() {
 
         {/* Professional highlights strip */}
         <div className="mt-16 lg:mt-20 border-t border-slate-200 dark:border-slate-800 pt-8">
-          <div className="grid sm:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {highlights.map((highlight) => (
               <div
                 key={highlight}

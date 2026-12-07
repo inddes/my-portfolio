@@ -1,189 +1,47 @@
-import {
-  Code2,
-  Server,
-  Network,
-  Boxes,
-  Layers,
-  Terminal,
-  Brain,
-  MessageSquare,
-  Sparkles,
-  Bot,
-  Workflow,
-  Braces,
-  Database,
-  Search,
-  Target,
-  Wrench,
-  Gauge,
-  ShieldCheck,
-  Cloud,
-  GitBranch,
-  Container,
-  TestTube2,
-  Activity,
-  BadgeCheck,
-} from 'lucide-react';
+import { Code2, Server, Network, Boxes, Layers, Terminal, Brain, MessageSquare, Sparkles, Bot, Workflow, Braces, Database, Search, Wrench, Gauge, ShieldCheck, Cloud, GitBranch, Container, TestTube2, Activity, BadgeCheck, Target } from 'lucide-react';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 
 type SkillLevel = 'established' | 'developing';
-
-interface SkillItem {
-  name: string;
-  icon: typeof Code2;
-}
-
-interface SkillCategory {
-  title: string;
-  level: SkillLevel;
-  levelLabel: string;
-  skills: SkillItem[];
-}
+interface SkillItem { name: string; icon: typeof Code2 }
+interface SkillCategory { title: string; level: SkillLevel; description: string; skills: SkillItem[] }
 
 const skillCategories: SkillCategory[] = [
-  {
-    title: 'Programming & Backend Engineering',
-    level: 'established',
-    levelLabel: 'Established Experience',
-    skills: [
-      { name: 'Python', icon: Code2 },
-      { name: 'Java', icon: Terminal },
-      { name: 'REST API Development', icon: Network },
-      { name: 'FastAPI', icon: Server },
-      { name: 'Microservices', icon: Boxes },
-      { name: 'Backend Engineering', icon: Layers },
-    ],
-  },
-  {
-    title: 'Generative AI & LLM Engineering',
-    level: 'developing',
-    levelLabel: 'Developing through personal projects',
-    skills: [
-      { name: 'Generative AI', icon: Sparkles },
-      { name: 'Large Language Models (LLMs)', icon: Brain },
-      { name: 'Prompt Engineering', icon: MessageSquare },
-      { name: 'Conversational AI', icon: Bot },
-      { name: 'LLM Application Development', icon: Workflow },
-      { name: 'Structured Outputs', icon: Braces },
-    ],
-  },
-  {
-    title: 'AI Engineering Concepts',
-    level: 'developing',
-    levelLabel: 'Developing through personal projects',
-    skills: [
-      { name: 'Retrieval-Augmented Generation (RAG)', icon: Search },
-      { name: 'Embeddings & Vector Search', icon: Search },
-      { name: 'Vector Databases', icon: Database },
-      { name: 'AI Agents & Tool Calling', icon: Bot },
-      { name: 'LLM Evaluation', icon: Gauge },
-      { name: 'AI Guardrails', icon: ShieldCheck },
-    ],
-  },
-  {
-    title: 'Cloud & Engineering Practices',
-    level: 'established',
-    levelLabel: 'Established Experience',
-    skills: [
-      { name: 'Cloud Platforms', icon: Cloud },
-      { name: 'CI/CD', icon: GitBranch },
-      { name: 'Docker', icon: Container },
-      { name: 'Kubernetes', icon: Boxes },
-      { name: 'Automated Testing', icon: TestTube2 },
-      { name: 'Monitoring & Observability', icon: Activity },
-      { name: 'Software Quality Engineering', icon: BadgeCheck },
-    ],
-  },
+  { title: 'AI & Generative AI', level: 'developing', description: 'Building practical LLM-powered products through focused personal projects.', skills: [{ name: 'Generative AI', icon: Sparkles }, { name: 'LLMs', icon: Brain }, { name: 'Prompt Engineering', icon: MessageSquare }, { name: 'Conversational AI', icon: Bot }, { name: 'Structured Outputs', icon: Braces }] },
+  { title: 'Software & Backend Engineering', level: 'established', description: 'A strong foundation in enterprise applications and production backend systems.', skills: [{ name: 'Python', icon: Code2 }, { name: 'Java', icon: Terminal }, { name: 'FastAPI', icon: Server }, { name: 'Microservices', icon: Boxes }, { name: 'Backend Engineering', icon: Layers }] },
+  { title: 'Automation & Quality Engineering', level: 'established', description: 'Engineering workflows that make delivery repeatable, testable and dependable.', skills: [{ name: 'Automated Testing', icon: TestTube2 }, { name: 'Test Automation', icon: Workflow }, { name: 'Software Quality', icon: BadgeCheck }, { name: 'LLM Evaluation', icon: Gauge }] },
+  { title: 'Cloud & DevOps', level: 'established', description: 'Delivery practices that support reliable releases and consistent environments.', skills: [{ name: 'Cloud Platforms', icon: Cloud }, { name: 'CI/CD', icon: GitBranch }, { name: 'Docker', icon: Container }, { name: 'Kubernetes', icon: Boxes }] },
+  { title: 'APIs & System Integration', level: 'established', description: 'Connecting business systems through clear interfaces and modular services.', skills: [{ name: 'REST API Development', icon: Network }, { name: 'System Integration', icon: Workflow }, { name: 'API Design', icon: Server }, { name: 'Vector Databases', icon: Database }] },
+  { title: 'Reliability & Engineering Practices', level: 'developing', description: 'Applying structured engineering thinking to emerging AI systems.', skills: [{ name: 'Monitoring & Observability', icon: Activity }, { name: 'AI Guardrails', icon: ShieldCheck }, { name: 'RAG', icon: Search }, { name: 'AI Agents & Tool Calling', icon: Bot }] },
 ];
 
-function SkillCard({ category, index }: { category: SkillCategory; index: number }) {
+function ExpertiseCard({ category, index }: { category: SkillCategory; index: number }) {
   const { ref, isVisible } = useIntersectionObserver();
   const isEstablished = category.level === 'established';
-
   return (
-    <div
-      ref={ref}
-      className={`bg-white dark:bg-slate-900 rounded-xl p-6 sm:p-7 border border-slate-200 dark:border-slate-700 transition-all duration-700 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      }`}
-      style={{ transitionDelay: `${index * 100}ms` }}
-    >
-      {/* Category header */}
-      <div className="flex items-start justify-between gap-3 mb-5">
-        <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-slate-50 leading-tight">
-          {category.title}
-        </h3>
-        <span
-          className={`flex-shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wide border whitespace-nowrap ${
-            isEstablished
-              ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/40'
-              : 'bg-amber-50 dark:bg-amber-900/20 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/40'
-          }`}
-        >
-          {isEstablished ? <BadgeCheck size={12} /> : <Wrench size={12} />}
-          {isEstablished ? 'Established' : 'Developing'}
-        </span>
+    <article ref={ref} style={{ transitionDelay: `${index * 70}ms` }} className={`group rounded-2xl border border-slate-200 bg-white p-6 transition-all duration-700 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-800 dark:hover:shadow-black/20 sm:p-7 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+      <div className="mb-6 flex items-start justify-between gap-4">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400"><Target size={19} /></div>
+        <span className={`rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] ${isEstablished ? 'border-blue-200 bg-blue-50 text-blue-700 dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300' : 'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900 dark:bg-amber-950/40 dark:text-amber-300'}`}>{isEstablished ? 'Established' : 'Developing'}</span>
       </div>
-
-      {/* Skills list */}
-      <div className="space-y-3">
-        {category.skills.map((skill) => {
-          const Icon = skill.icon;
-          return (
-            <div key={skill.name} className="flex items-center gap-3">
-              <div
-                className={`flex-shrink-0 p-2 rounded-lg transition-colors ${
-                  isEstablished
-                    ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 dark:text-blue-400'
-                    : 'bg-amber-50 dark:bg-amber-900/20 text-amber-600 dark:text-amber-400'
-                }`}
-              >
-                <Icon size={18} />
-              </div>
-              <span className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300">
-                {skill.name}
-              </span>
-            </div>
-          );
-        })}
+      <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">{category.title}</h3>
+      <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{category.description}</p>
+      <div className="mt-6 grid grid-cols-1 gap-3 border-t border-slate-200 pt-5 dark:border-slate-800 sm:grid-cols-2">
+        {category.skills.map((skill) => { const Icon = skill.icon; return <div key={skill.name} className="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-300"><Icon size={15} className="text-blue-600 dark:text-blue-400" />{skill.name}</div>; })}
       </div>
-    </div>
+    </article>
   );
 }
 
 export function Skills() {
   const { ref, isVisible } = useIntersectionObserver();
-
   return (
-    <section id="skills" className="py-20 bg-slate-50 dark:bg-slate-800/50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section header */}
-        <div
-          ref={ref}
-          className={`mb-14 transition-all duration-1000 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <Target size={28} className="text-blue-600 dark:text-blue-400" />
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-slate-50">
-              Technical Skills
-            </h2>
-          </div>
-          <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl">
-            Fifteen-plus years building enterprise software, APIs and automation
-            systems, now applied to Generative AI and AI engineering. Blue
-            indicates established engineering experience; amber indicates AI
-            technologies I am actively developing through personal projects.
-          </p>
+    <section id="skills" className="border-t border-slate-200/80 bg-slate-50 py-24 dark:border-slate-800/80 dark:bg-slate-900/40">
+      <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
+        <div ref={ref} className={`mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+          <div><p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Core expertise</p><h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl">A breadth of engineering. A focus on AI.</h2></div>
+          <p className="max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-400">Fifteen-plus years of engineering experience, now applied to Generative AI and intelligent applications.</p>
         </div>
-
-        {/* Skill category cards */}
-        <div className="grid sm:grid-cols-2 gap-6 lg:gap-8">
-          {skillCategories.map((category, index) => (
-            <SkillCard key={category.title} category={category} index={index} />
-          ))}
-        </div>
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{skillCategories.map((category, index) => <ExpertiseCard key={category.title} category={category} index={index} />)}</div>
       </div>
     </section>
   );
