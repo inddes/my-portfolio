@@ -120,7 +120,7 @@ export function Hero() {
             <div className="relative">
               <div className="absolute -inset-3 rounded-3xl border border-blue-600/10 dark:border-blue-400/10" />
               <img
-                src="/hkhr-indu.webp"
+                src="/HKHR=-indupic.png"
                 alt="Indrani Deshmukh — AI Engineer"
                 className="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-3xl object-cover border border-slate-200 dark:border-slate-800 shadow-xl"
               />
