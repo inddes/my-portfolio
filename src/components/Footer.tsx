@@ -31,9 +31,7 @@ export function Footer() {
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Identity */}
           <div>
-            <h3 className="text-2xl font-bold text-gradient from-blue-400 to-emerald-400 mb-4">
-              AI Engineer
-            </h3>
+            <h3 className="text-2xl font-bold text-white mb-4">AI Engineer</h3>
             <p className="text-slate-400 mb-4">
               Building reliable AI products with a production engineering
               mindset -- from Generative AI applications to intelligent

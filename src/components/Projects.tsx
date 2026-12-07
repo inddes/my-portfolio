@@ -73,11 +73,11 @@ function FeaturedProjectCard({ project }: { project: FeaturedProjectData }) {
       }`}
     >
       {/* Accent bar */}
-      <div className="h-1.5 bg-gradient-to-r from-blue-600 via-blue-500 to-emerald-500" />
+      <div className="h-1 bg-blue-600 dark:bg-blue-500" />
 
       {/* Completed badge */}
       <div className="absolute top-6 right-6 z-10">
-        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-600 text-white text-xs font-bold uppercase tracking-wide shadow-lg">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-900 dark:bg-slate-800 text-white text-xs font-bold uppercase tracking-wide border border-slate-700">
           <CheckCircle2 size={14} />
           Completed
         </span>
@@ -173,7 +173,7 @@ function ProjectCard({ project }: { project: Project }) {
 
         <div className="mb-6">
           <h4 className="font-semibold text-slate-900 dark:text-slate-50 mb-2 flex items-center gap-2">
-            <TrendingUp size={18} className="text-emerald-600 dark:text-emerald-400" />
+            <TrendingUp size={18} className="text-blue-600 dark:text-blue-400" />
             Key Impact
           </h4>
           <div className="grid grid-cols-2 gap-3">

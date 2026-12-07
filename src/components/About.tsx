@@ -31,7 +31,7 @@ export function About() {
                   alt="Indrani Deshmukh - AI Automation Expert"
                   className="w-48 h-48 rounded-full object-cover border-4 border-blue-600 dark:border-blue-400 shadow-2xl"
                 />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-blue-600/20 to-emerald-600/20 dark:from-blue-400/20 dark:to-emerald-400/20" />
+                <div className="absolute inset-0 rounded-full ring-4 ring-blue-600/10 dark:ring-blue-400/10" />
               </div>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 mb-4">
@@ -44,8 +44,8 @@ export function About() {
 
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-6">
-              <div className="bg-gradient-to-br from-blue-600 to-emerald-600 dark:from-blue-400 dark:to-emerald-400 rounded-2xl p-8 text-white">
-                <h3 className="text-2xl font-bold mb-4">Background</h3>
+              <div className="bg-slate-900 dark:bg-slate-900 rounded-2xl p-8 text-white border border-slate-800 dark:border-slate-800">
+              <h3 className="text-2xl font-bold mb-4 text-white">Background</h3>
                 <p className="leading-relaxed">{aboutContent.background}</p>
               </div>
 

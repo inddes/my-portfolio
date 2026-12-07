@@ -156,7 +156,7 @@ export function Experience() {
             </h2>
           </div>
           <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl">
-            Twelve-plus years in software and automation engineering -- building
+            Fifteen-plus years in software and automation engineering -- building
             enterprise applications, APIs, CI/CD pipelines and test automation
             frameworks. This foundation now drives my transition into AI
             Engineering, where the same principles of reliability, structured
@@ -173,8 +173,8 @@ export function Experience() {
               : 'opacity-0 translate-y-10'
           }`}
         >
-          <div className="bg-gradient-to-br from-blue-600 to-emerald-600 dark:from-blue-500 dark:to-emerald-500 rounded-2xl p-6 sm:p-8">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-blue-100 mb-5">
+          <div className="bg-slate-900 dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-800 dark:border-slate-800">
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-400 mb-5">
               Key Achievements
             </h3>
             <div className="grid sm:grid-cols-2 gap-6">
@@ -185,14 +185,14 @@ export function Experience() {
                     key={achievement.label}
                     className="flex items-center gap-4"
                   >
-                    <div className="flex-shrink-0 p-3 bg-white/15 rounded-xl">
-                      <Icon size={26} className="text-white" />
+                    <div className="flex-shrink-0 p-3 bg-blue-950/60 rounded-xl">
+                      <Icon size={26} className="text-blue-400" />
                     </div>
                     <div>
                       <div className="text-3xl sm:text-4xl font-bold text-white">
                         {achievement.metric}
                       </div>
-                      <p className="text-sm text-blue-100 mt-1">
+                      <p className="text-sm text-slate-400 mt-1">
                         {achievement.label}
                       </p>
                     </div>

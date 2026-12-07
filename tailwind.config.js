@@ -4,6 +4,17 @@ export default {
   darkMode: 'class',
   theme: {
     extend: {
+      fontFamily: {
+        sans: [
+          'Inter',
+          'Manrope',
+          'ui-sans-serif',
+          'system-ui',
+          '-apple-system',
+          'Segoe UI',
+          'sans-serif',
+        ],
+      },
       colors: {
         border: 'rgb(var(--border))',
       },
@@ -14,6 +25,9 @@ export default {
       backgroundSize: {
         'grid-slate-200': '40px 40px',
         'grid-slate-700': '40px 40px',
+      },
+      maxWidth: {
+        content: '72rem',
       },
     },
   },

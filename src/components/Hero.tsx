@@ -65,7 +65,7 @@ export function Hero() {
           </div>
 
           {/* Main headline — dominant visual element */}
-          <h1 className="text-5xl sm:text-6xl md:text-7xl font-bold tracking-tight leading-[1.05] text-slate-900 dark:text-slate-50 mb-4">
+          <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.05] text-slate-900 dark:text-slate-50 mb-4">
             AI Engineer
           </h1>
 
@@ -75,7 +75,7 @@ export function Hero() {
               <span key={spec} className="flex items-center gap-x-2.5">
                 <span className="font-medium text-slate-600 dark:text-slate-300">{spec}</span>
                 {index < specialties.length - 1 && (
-                  <span className="text-blue-500 dark:text-blue-500/70 select-none">|</span>
+                  <span className="text-blue-600/60 dark:text-blue-400/60 select-none">|</span>
                 )}
               </span>
             ))}
@@ -90,7 +90,7 @@ export function Hero() {
           <div className="space-y-4 mb-10 max-w-3xl">
             <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
               I am a software and automation engineer with{' '}
-              <span className="font-semibold text-slate-700 dark:text-slate-300">12+ years of experience</span>{' '}
+              <span className="font-semibold text-slate-900 dark:text-slate-100">15+ years of experience</span>{' '}
               building enterprise software solutions, API integrations, automation frameworks and reliable engineering systems.
             </p>
             <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
@@ -102,7 +102,7 @@ export function Hero() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-16">
             <button
               onClick={scrollToProjects}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-slate-900 dark:bg-slate-50 hover:bg-slate-800 dark:hover:bg-slate-200 text-white dark:text-slate-900 rounded-lg font-semibold text-sm sm:text-base transition-colors"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white rounded-lg font-semibold text-sm sm:text-base transition-colors"
             >
               <FolderGit2 size={18} />
               View AI Projects

@@ -171,7 +171,7 @@ export function Skills() {
             </h2>
           </div>
           <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 max-w-3xl">
-            Twelve-plus years building enterprise software, APIs and automation
+            Fifteen-plus years building enterprise software, APIs and automation
             systems, now applied to Generative AI and AI engineering. Blue
             indicates established engineering experience; amber indicates AI
             technologies I am actively developing through personal projects.

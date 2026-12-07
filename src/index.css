@@ -6,43 +6,55 @@
   :root {
     --background: 255 255 255;
     --foreground: 15 23 42;
-    --primary: 59 130 246;
+    --primary: 37 99 235;
     --primary-foreground: 255 255 255;
-    --secondary: 148 163 184;
-    --accent: 16 185 129;
-    --muted: 241 245 249;
+    --secondary: 100 116 139;
+    --accent: 37 99 235;
+    --muted: 248 250 252;
     --border: 226 232 240;
   }
 
   .dark {
-    --background: 15 23 42;
-    --foreground: 241 245 249;
+    --background: 2 6 23;
+    --foreground: 226 232 240;
     --primary: 96 165 250;
-    --primary-foreground: 15 23 42;
+    --primary-foreground: 2 6 23;
     --secondary: 100 116 139;
-    --accent: 52 211 153;
-    --muted: 30 41 59;
-    --border: 51 65 85;
+    --accent: 96 165 250;
+    --muted: 15 23 42;
+    --border: 30 41 59;
   }
 
   * {
     @apply border-border;
   }
 
-  body {
-    @apply bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 transition-colors duration-300;
-  }
-
   html {
     scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 font-sans;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-slate-900 dark:text-slate-50 tracking-tight;
+  }
+}
+
+@layer components {
+  .section-container {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .card-base {
+    @apply bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800;
   }
 }
 
 @layer utilities {
-  .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r;
-  }
-
   .animate-fade-in {
     animation: fadeIn 0.6s ease-in forwards;
   }

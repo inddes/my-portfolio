@@ -30,7 +30,7 @@ export function Process() {
         </div>
 
         <div className="relative">
-          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-600 via-emerald-500 to-blue-600 dark:from-blue-400 dark:via-emerald-400 dark:to-blue-400 transform -translate-x-1/2" />
+          <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 transform -translate-x-1/2" />
 
           <div className="space-y-12">
             {processSteps.map((step, index) => {
@@ -64,10 +64,10 @@ export function Process() {
                             isEven ? 'md:flex-row-reverse' : ''
                           }`}
                         >
-                          <div className="p-3 bg-gradient-to-br from-blue-600 to-emerald-600 dark:from-blue-400 dark:to-emerald-400 text-white rounded-lg">
+                          <div className="p-3 bg-blue-600 dark:bg-blue-500 text-white rounded-lg">
                             {getIcon(step.icon)}
                           </div>
-                          <span className="text-3xl font-bold text-blue-600 dark:text-blue-400">
+                          <span className="text-3xl font-bold tabular-nums text-slate-300 dark:text-slate-700">
                             {(index + 1).toString().padStart(2, '0')}
                           </span>
                         </div>
@@ -81,7 +81,7 @@ export function Process() {
                     </div>
 
                     <div className="hidden md:block relative flex-shrink-0">
-                      <div className="w-4 h-4 bg-gradient-to-br from-blue-600 to-emerald-600 dark:from-blue-400 dark:to-emerald-400 rounded-full ring-4 ring-white dark:ring-slate-900" />
+                      <div className="w-3 h-3 bg-blue-600 dark:bg-blue-400 rounded-full ring-4 ring-white dark:ring-slate-950" />
                     </div>
 
                     <div className="md:flex-1" />

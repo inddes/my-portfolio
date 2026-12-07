@@ -197,9 +197,9 @@ export function Contact() {
                 );
               })}
 
-              <div className="bg-gradient-to-br from-blue-600 to-emerald-600 dark:from-blue-500 dark:to-emerald-500 rounded-xl p-6 text-white">
-                <p className="font-semibold mb-1">{contactInfo.availability}</p>
-                <p className="text-sm text-blue-100">
+              <div className="bg-slate-900 dark:bg-slate-900 rounded-xl p-6 text-white border border-slate-800 dark:border-slate-800">
+                <p className="font-semibold mb-1 text-white">{contactInfo.availability}</p>
+                <p className="text-sm text-slate-400">
                   {contactInfo.responseTime}
                 </p>
               </div>
