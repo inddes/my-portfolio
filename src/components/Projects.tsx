@@ -67,16 +67,46 @@ function ProjectCard({ project }: { project: Project }) {
   );
 }
 
-export function Projects() {
+export function EarlierWork() {
   const [activeCategory, setActiveCategory] = useState('all');
   const { ref, isVisible } = useIntersectionObserver();
   const filteredProjects = activeCategory === 'all' ? projects : projects.filter((project) => project.category === activeCategory);
+
+  return (
+    <div ref={ref} className={`mt-20 transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+      <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h3 className="text-sm font-bold uppercase tracking-[0.18em] text-slate-500">Earlier work</h3>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((category) => (
+            <button key={category.id} onClick={() => setActiveCategory(category.id)} className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${activeCategory === category.id ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950' : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}>
+              {category.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
+        {filteredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}
+      </div>
+    </div>
+  );
+}
+
+export function Projects() {
+  const { ref, isVisible } = useIntersectionObserver();
+
   return (
     <section id="projects" className="border-t border-slate-200/80 bg-slate-50 py-24 dark:border-slate-800/80 dark:bg-slate-900/40">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
-        <div ref={ref} className={`mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}><div><p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Selected work</p><h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl">Featured AI projects.</h2></div><p className="max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-400">AI products explored with a production mindset — structured prompts, model integration and reliable user experiences.</p></div>
-        <div className="grid gap-6 lg:grid-cols-2">{featuredProjects.map((project, index) => <FeaturedProjectCard key={project.name} project={project} index={index} />)}</div>
-        <div className="mt-20"><div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><h3 className="text-sm font-bold uppercase tracking-[0.18em] text-slate-500">Earlier work</h3><div className="flex flex-wrap gap-2">{categories.map((category) => <button key={category.id} onClick={() => setActiveCategory(category.id)} className={`rounded-full px-3.5 py-2 text-xs font-semibold transition-colors ${activeCategory === category.id ? 'bg-slate-950 text-white dark:bg-white dark:text-slate-950' : 'border border-slate-200 bg-white text-slate-600 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300'}`}>{category.label}</button>)}</div></div><div className="grid gap-5 md:grid-cols-2">{filteredProjects.map((project) => <ProjectCard key={project.id} project={project} />)}</div></div>
+        <div ref={ref} className={`mb-12 flex flex-col justify-between gap-6 transition-all duration-700 lg:flex-row lg:items-end ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
+          <div>
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Selected Work</p>
+            <h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl">Selected Projects.</h2>
+          </div>
+          <p className="max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-400">A selection of hands-on projects exploring Generative AI, intelligent automation and practical software engineering.</p>
+        </div>
+        <div className="grid gap-6 lg:grid-cols-2">
+          {featuredProjects.map((project, index) => <FeaturedProjectCard key={project.name} project={project} index={index} />)}
+        </div>
       </div>
     </section>
   );
