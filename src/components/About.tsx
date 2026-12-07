@@ -42,6 +42,17 @@ export function About() {
             </p>
           </div>
 
+          <div className="max-w-3xl mx-auto mb-12 space-y-4 text-center">
+            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              I am a software and automation engineer with{' '}
+              <span className="font-semibold text-slate-900 dark:text-slate-100">15+ years of experience</span>{' '}
+              building enterprise software solutions, API integrations, automation frameworks and reliable engineering systems.
+            </p>
+            <p className="text-base sm:text-lg leading-relaxed text-slate-600 dark:text-slate-400">
+              I am now focused on developing Generative AI applications, intelligent workflows and production-oriented AI solutions, combining modern AI technologies with strong software engineering principles.
+            </p>
+          </div>
+
           <div className="grid md:grid-cols-2 gap-12 items-start">
             <div className="space-y-6">
               <div className="bg-slate-900 dark:bg-slate-900 rounded-2xl p-8 text-white border border-slate-800 dark:border-slate-800">
