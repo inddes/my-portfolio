@@ -66,7 +66,7 @@ export function Hero() {
             </p>
 
             <p className="type-body mb-4 max-w-xl text-slate-600 dark:text-slate-300">
-              Building intelligent solutions with an engineering mindset.
+              Engineering experience. AI innovation. Reliable solutions.
             </p>
 
             <p className="type-body mb-8 max-w-xl text-slate-500 dark:text-slate-400">

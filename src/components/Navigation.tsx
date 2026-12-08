@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Moon, Sun, ArrowUpRight } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import { useScrollSpy } from '../hooks/useScrollSpy';
+import { Monogram } from './Monogram';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -44,11 +45,14 @@ export function Navigation() {
       <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-10">
         <button
           onClick={() => scrollToSection('home')}
-          className="type-card-heading text-left text-slate-950 dark:text-white"
+          className="flex items-center gap-3 text-left"
         >
-          Indrani Deshmukh
-          <span className="type-label mt-1 block text-blue-600 dark:text-blue-400">
-            AI Engineer
+          <Monogram size={36} className="shrink-0 text-slate-950 dark:text-white" />
+          <span className="type-card-heading text-left text-slate-950 dark:text-white">
+            Indrani Deshmukh
+            <span className="type-label mt-1 block text-blue-600 dark:text-blue-400">
+              AI Engineer
+            </span>
           </span>
         </button>
 

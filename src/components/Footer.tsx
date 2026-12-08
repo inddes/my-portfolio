@@ -1,5 +1,6 @@
 import { Github, Linkedin, Mail, ArrowUpRight } from 'lucide-react';
 import { contactInfo } from '../data/content';
+import { Monogram } from './Monogram';
 
 const navLinks = [
   { id: 'home', label: 'Home' },
@@ -21,8 +22,13 @@ export function Footer() {
       <div className="mx-auto max-w-[1200px] px-6 py-14 sm:px-8 lg:px-10">
         <div className="grid gap-12 md:grid-cols-[1.3fr_0.7fr_0.8fr]">
           <div>
-            <p className="type-card-heading text-slate-950 dark:text-white">Indrani Deshmukh</p>
-            <p className="type-label mt-2 text-blue-600 dark:text-blue-400">AI Engineer</p>
+            <div className="flex items-center gap-3">
+              <Monogram size={36} className="shrink-0 text-slate-950 dark:text-white" />
+              <div>
+                <p className="type-card-heading text-slate-950 dark:text-white">Indrani Deshmukh</p>
+                <p className="type-label mt-1 text-blue-600 dark:text-blue-400">AI Engineer</p>
+              </div>
+            </div>
             <p className="type-supporting mt-5 max-w-sm text-slate-600 dark:text-slate-400">Building reliable AI products with a production engineering mindset.</p>
             <div className="mt-6 flex gap-2">
               <a href={contactInfo.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="site-card rounded-lg p-2.5 text-slate-500 transition-colors hover:border-blue-300 hover:text-blue-600 dark:text-slate-400 dark:hover:border-blue-700 dark:hover:text-blue-400"><Linkedin size={18} /></a>
