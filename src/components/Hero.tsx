@@ -30,7 +30,7 @@ export function Hero() {
     <section
       id="home"
       ref={ref}
-      className="relative overflow-hidden bg-slate-50 dark:bg-slate-950 pt-32 pb-20 lg:pt-40 lg:pb-28"
+      className="site-section-muted relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-28"
     >
       <div
         className={`relative max-w-[1200px] mx-auto px-6 sm:px-8 lg:px-10 transition-all duration-700 ease-out ${
@@ -44,7 +44,7 @@ export function Hero() {
           <div>
             {/* Availability badge */}
             <div className="mb-8">
-              <span className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-400">
+              <span className="type-supporting inline-flex items-center gap-2.5 rounded-full border border-slate-200 bg-white/80 px-3.5 py-1.5 text-slate-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-400">
                 <span className="relative flex h-2 w-2">
                   <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" style={{ animationDuration: '2.5s' }} />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -57,19 +57,19 @@ export function Hero() {
               Hello, I&rsquo;m
             </p>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.1] text-slate-900 dark:text-slate-50 mb-3">
+            <h1 className="type-hero-name mb-3 text-slate-900 dark:text-slate-50">
               Indrani Deshmukh
             </h1>
 
-            <p className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-700 dark:text-slate-300 mb-6">
+            <p className="type-professional-title mb-6 text-slate-700 dark:text-slate-300">
               AI Engineer
             </p>
 
-            <p className="text-lg sm:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-xl mb-4">
+            <p className="type-body mb-4 max-w-xl text-slate-600 dark:text-slate-300">
               Building intelligent solutions with an engineering mindset.
             </p>
 
-            <p className="text-base sm:text-lg text-slate-500 dark:text-slate-400 leading-relaxed max-w-xl mb-8">
+            <p className="type-body mb-8 max-w-xl text-slate-500 dark:text-slate-400">
               15+ years of software and automation engineering experience, now
               focused on Generative AI, intelligent workflows and reliable AI
               applications.
@@ -79,14 +79,14 @@ export function Hero() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-8">
               <button
                 onClick={() => scrollToSection('contact')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400 text-white rounded-lg font-semibold text-sm sm:text-base transition-colors"
+                className="type-button inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3.5 text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400"
               >
                 Let&rsquo;s Connect
                 <ArrowRight size={18} />
               </button>
               <button
                 onClick={() => scrollToSection('projects')}
-                className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-lg font-semibold text-sm sm:text-base transition-colors"
+                className="type-button inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-6 py-3.5 text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Explore My Work
               </button>
@@ -137,7 +137,7 @@ export function Hero() {
                 className="flex items-start gap-3"
               >
                 <span className="flex-shrink-0 mt-2 h-1.5 w-1.5 rounded-full bg-blue-600 dark:bg-blue-400" />
-                <p className="text-sm sm:text-base font-medium text-slate-700 dark:text-slate-300 leading-snug">
+                <p className="type-supporting text-slate-700 dark:text-slate-300">
                   {highlight}
                 </p>
               </div>

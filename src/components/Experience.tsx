@@ -21,12 +21,12 @@ function TimelineEntry({ area, index }: { area: ExperienceArea; index: number })
     <article ref={ref} style={{ transitionDelay: `${index * 70}ms` }} className={`relative grid gap-5 border-b border-slate-200 pb-8 transition-all duration-700 last:border-0 dark:border-slate-800 md:grid-cols-[180px_1fr] md:gap-10 md:pb-10 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
       <div className="flex items-start gap-3 md:block">
         <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 md:mb-4"><Icon size={18} /></span>
-        <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-blue-600 dark:text-blue-400">Engineering focus</p><p className="mt-1 text-sm text-slate-500 dark:text-slate-500">Portfolio experience</p></div>
+        <div><p className="type-label text-blue-600 dark:text-blue-400">Engineering focus</p><p className="type-supporting mt-1 text-slate-500 dark:text-slate-500">Portfolio experience</p></div>
       </div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900 sm:p-7">
-        <h3 className="text-xl font-bold tracking-tight text-slate-950 dark:text-white">{area.title}</h3>
+      <div className="site-card rounded-2xl p-6 sm:p-7">
+        <h3 className="type-card-heading text-slate-950 dark:text-white">{area.title}</h3>
         <ul className="mt-5 grid gap-3 sm:grid-cols-3">
-          {area.points.map((point) => <li key={point} className="flex items-start gap-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300"><span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-600 dark:bg-blue-400" />{point}</li>)}
+          {area.points.map((point) => <li key={point} className="type-supporting flex items-start gap-2 text-slate-600 dark:text-slate-300"><span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-blue-600 dark:bg-blue-400" />{point}</li>)}
         </ul>
       </div>
     </article>
@@ -36,15 +36,15 @@ function TimelineEntry({ area, index }: { area: ExperienceArea; index: number })
 export function Experience() {
   const { ref, isVisible } = useIntersectionObserver();
   return (
-    <section id="experience" className="border-t border-slate-200/80 bg-white py-24 dark:border-slate-800/80 dark:bg-slate-950">
+    <section id="experience" className="site-section border-t py-24">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
         <div ref={ref} className={`mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-          <div><p className="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-blue-600 dark:text-blue-400">Professional experience</p><h2 className="text-3xl font-bold tracking-tight text-slate-950 dark:text-white sm:text-5xl">A career built around reliability.</h2></div>
-          <p className="max-w-md text-base leading-relaxed text-slate-600 dark:text-slate-400">Fifteen-plus years across software engineering, automation, quality and cloud delivery. The timeline below reflects the verified experience areas in this portfolio.</p>
+          <div><p className="type-label mb-4 text-blue-600 dark:text-blue-400">Professional experience</p><h2 className="type-section-heading text-slate-950 dark:text-white">A career built around reliability.</h2></div>
+          <p className="type-body max-w-md text-slate-600 dark:text-slate-400">Fifteen-plus years across software engineering, automation, quality and cloud delivery. The timeline below reflects the verified experience areas in this portfolio.</p>
         </div>
 
-        <div className="mb-14 rounded-2xl bg-slate-900 p-7 dark:bg-slate-900 sm:p-9">
-          <div className="mb-7 flex items-center gap-3 text-slate-300"><Briefcase size={18} className="text-blue-400" /><span className="text-sm font-semibold uppercase tracking-[0.18em]">Measured impact</span></div>
+        <div className="site-inverse mb-14 rounded-2xl p-7 sm:p-9">
+          <div className="mb-7 flex items-center gap-3 text-slate-300"><Briefcase size={18} className="text-blue-400" /><span className="type-label">Measured impact</span></div>
           <div className="grid gap-8 sm:grid-cols-2">
             {keyAchievements.map((achievement) => { const Icon = achievement.icon; return <div key={achievement.label} className="flex items-center gap-4"><div className="rounded-xl bg-blue-950/70 p-3 text-blue-400"><Icon size={23} /></div><div><p className="text-3xl font-bold text-white">{achievement.metric}</p><p className="mt-1 text-sm text-slate-400">{achievement.label}</p></div></div>; })}
           </div>
@@ -54,7 +54,7 @@ export function Experience() {
           {experienceAreas.map((area, index) => <TimelineEntry key={area.title} area={area} index={index} />)}
         </div>
 
-        <div className="mt-14 flex flex-col gap-4 rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-900/60 dark:bg-blue-950/30 sm:flex-row sm:items-center sm:p-8"><div className="rounded-xl bg-white p-3 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400"><Sparkles size={22} /></div><div className="flex-1"><h3 className="font-bold text-slate-950 dark:text-white">From software engineering to AI engineering</h3><p className="mt-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">My background in backend engineering, automation and quality now supports a focused move into LLM applications, RAG systems and AI agents.</p></div><ArrowRight size={20} className="hidden text-blue-600 dark:text-blue-400 sm:block" /></div>
+        <div className="mt-14 flex flex-col gap-4 rounded-2xl border border-blue-200 bg-blue-50 p-6 dark:border-blue-900/60 dark:bg-blue-950/30 sm:flex-row sm:items-center sm:p-8"><div className="rounded-xl bg-white p-3 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400"><Sparkles size={22} /></div><div className="flex-1"><h3 className="type-card-heading text-slate-950 dark:text-white">From software engineering to AI engineering</h3><p className="type-supporting mt-1 text-slate-600 dark:text-slate-300">My background in backend engineering, automation and quality now supports a focused move into LLM applications, RAG systems and AI agents.</p></div><ArrowRight size={20} className="hidden text-blue-600 dark:text-blue-400 sm:block" /></div>
       </div>
     </section>
   );

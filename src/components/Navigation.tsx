@@ -44,10 +44,10 @@ export function Navigation() {
       <div className="mx-auto flex h-[76px] max-w-[1200px] items-center justify-between px-6 sm:px-8 lg:px-10">
         <button
           onClick={() => scrollToSection('home')}
-          className="text-left text-lg font-bold tracking-tight text-slate-950 dark:text-white"
+          className="type-card-heading text-left text-slate-950 dark:text-white"
         >
           Indrani Deshmukh
-          <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.24em] text-blue-600 dark:text-blue-400">
+          <span className="type-label mt-1 block text-blue-600 dark:text-blue-400">
             AI Engineer
           </span>
         </button>
@@ -57,7 +57,7 @@ export function Navigation() {
             <button
               key={item.id}
               onClick={() => scrollToSection(item.id)}
-              className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+              className={`type-nav rounded-full px-3.5 py-2 transition-colors ${
                 activeSection === item.id
                   ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-900 dark:hover:text-white'
@@ -75,7 +75,7 @@ export function Navigation() {
           </button>
           <button
             onClick={() => scrollToSection('contact')}
-            className="ml-2 inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400"
+            className="type-button ml-2 inline-flex items-center gap-2 rounded-full bg-blue-600 px-4 py-2.5 text-white transition-colors hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-400"
           >
             Let&rsquo;s talk
             <ArrowUpRight size={15} />
@@ -107,7 +107,7 @@ export function Navigation() {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`block w-full rounded-lg px-4 py-3 text-left text-sm font-medium ${
+                className={`type-nav block w-full rounded-lg px-4 py-3 text-left ${
                   activeSection === item.id
                     ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300'
                     : 'text-slate-700 dark:text-slate-300'

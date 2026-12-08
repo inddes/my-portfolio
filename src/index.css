@@ -6,23 +6,33 @@
   :root {
     --background: 255 255 255;
     --foreground: 15 23 42;
+    --surface: 255 255 255;
+    --muted: 248 250 252;
+    --muted-foreground: 71 85 105;
+    --subtle-foreground: 100 116 139;
+    --heading: 15 23 42;
     --primary: 37 99 235;
     --primary-foreground: 255 255 255;
-    --secondary: 100 116 139;
-    --accent: 37 99 235;
-    --muted: 248 250 252;
     --border: 226 232 240;
+    --inverse: 15 23 42;
+    --inverse-foreground: 226 232 240;
+    --inverse-border: 30 41 59;
   }
 
   .dark {
     --background: 2 6 23;
     --foreground: 226 232 240;
+    --surface: 15 23 42;
+    --muted: 15 23 42;
+    --muted-foreground: 203 213 225;
+    --subtle-foreground: 148 163 184;
+    --heading: 248 250 252;
     --primary: 96 165 250;
     --primary-foreground: 2 6 23;
-    --secondary: 100 116 139;
-    --accent: 96 165 250;
-    --muted: 15 23 42;
     --border: 30 41 59;
+    --inverse: 15 23 42;
+    --inverse-foreground: 226 232 240;
+    --inverse-border: 51 65 85;
   }
 
   * {
@@ -36,21 +46,109 @@
   }
 
   body {
-    @apply bg-white dark:bg-slate-950 text-slate-800 dark:text-slate-200 transition-colors duration-300 font-sans;
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    @apply transition-colors duration-300;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply text-slate-900 dark:text-slate-50 tracking-tight;
+    color: rgb(var(--heading));
+    font-family: inherit;
+    letter-spacing: -0.02em;
   }
 }
 
 @layer components {
   .section-container {
-    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+    @apply mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10;
   }
 
+  .card-base,
+  .site-card,
+  .site-card-muted {
+    border: 1px solid rgb(var(--border));
+  }
+
+  .site-card,
   .card-base {
-    @apply bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800;
+    background-color: rgb(var(--surface));
+  }
+
+  .site-card-muted {
+    background-color: rgb(var(--muted));
+  }
+
+  .site-section {
+    background-color: rgb(var(--background));
+    color: rgb(var(--foreground));
+    border-color: rgb(var(--border));
+  }
+
+  .site-section-muted {
+    background-color: rgb(var(--muted));
+    color: rgb(var(--foreground));
+    border-color: rgb(var(--border));
+  }
+
+  .site-inverse {
+    background-color: rgb(var(--inverse));
+    border-color: rgb(var(--inverse-border));
+    color: rgb(var(--inverse-foreground));
+  }
+
+  .type-hero-name {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .type-professional-title {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .type-section-heading {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .type-card-heading {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  .type-body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .type-supporting {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+
+  .type-nav,
+  .type-button {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .type-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 }
 
@@ -68,41 +166,37 @@
   }
 }
 
+@media (max-width: 767px) {
+  .type-hero-name {
+    font-size: 40px;
+  }
+
+  .type-professional-title {
+    font-size: 24px;
+  }
+
+  .type-section-heading {
+    font-size: 30px;
+  }
+}
+
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+  html { scroll-behavior: auto; }
 
   *,
   *::before,

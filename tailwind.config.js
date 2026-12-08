@@ -7,7 +7,6 @@ export default {
       fontFamily: {
         sans: [
           'Inter',
-          'Manrope',
           'ui-sans-serif',
           'system-ui',
           '-apple-system',
@@ -17,6 +16,12 @@ export default {
       },
       colors: {
         border: 'rgb(var(--border))',
+        background: 'rgb(var(--background))',
+        foreground: 'rgb(var(--foreground))',
+        surface: 'rgb(var(--surface))',
+        muted: 'rgb(var(--muted))',
+        'muted-foreground': 'rgb(var(--muted-foreground))',
+        primary: 'rgb(var(--primary))',
       },
       backgroundImage: {
         'grid-slate-200': 'linear-gradient(to right, rgba(226, 232, 240, 0.2) 1px, transparent 1px), linear-gradient(to bottom, rgba(226, 232, 240, 0.2) 1px, transparent 1px)',
