@@ -29,7 +29,7 @@ export const projects: Project[] = [
     shortDescription: 'Automated content distribution across 6 platforms with intelligent scheduling',
     category: 'orchestration',
     problem: 'Marketing team spent 15+ hours weekly manually posting content across multiple social platforms.',
-    solution: 'Created a Make.com workflow that automatically formats, schedules, and posts content across all platforms while optimizing posting times based on engagement analytics.',
+    solution: 'Created a Make.com workflow that automatically formats, schedules, and posts content across all platforms while optimising posting times based on engagement analytics.',
     techStack: ['Make', 'Twitter API', 'LinkedIn API', 'Facebook Graph API', 'Instagram API', 'Airtable'],
     impact: [
       { metric: 'Time Saved', value: '15 hours weekly' },
@@ -170,8 +170,10 @@ export const contactInfo: ContactInfo = {
 
 export const aboutContent = {
   title: 'About Me',
-  intro: 'I specialize in building intelligent automation systems that save time, reduce errors, and drive business growth.',
-  background: "With years of experience in AI automation and full-stack development, I've helped businesses automate complex workflows, integrate disparate systems, and scale their operations efficiently. My approach combines technical expertise with a deep understanding of business processes to deliver solutions that truly make an impact.",
+  intro: 'I specialise in building intelligent automation systems that save time, reduce errors, and drive business growth.',
+  background: `I bring over 15 years of experience in software engineering, enterprise applications, API integration and automation. My expertise lies in building reliable, scalable and maintainable software solutions that address complex business challenges.
+
+My current focus is on Generative AI, intelligent automation and AI application development, combining modern AI capabilities with established software engineering principles.`, 
   philosophy: "I believe the best automation is invisible - it should work seamlessly in the background, allowing teams to focus on what humans do best: creativity, strategy, and building relationships. Every system I build is designed with maintainability, scalability, and user experience in mind.",
   interests: [
     'Exploring cutting-edge AI capabilities',

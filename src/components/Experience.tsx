@@ -21,7 +21,7 @@ function TimelineEntry({ area, index }: { area: ExperienceArea; index: number })
     <article ref={ref} style={{ transitionDelay: `${index * 70}ms` }} className={`relative grid gap-5 border-b border-slate-200 pb-8 transition-all duration-700 last:border-0 dark:border-slate-800 md:grid-cols-[180px_1fr] md:gap-10 md:pb-10 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
       <div className="flex items-start gap-3 md:block">
         <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400 md:mb-4"><Icon size={18} /></span>
-        <div><p className="type-label text-blue-600 dark:text-blue-400">Engineering focus</p><p className="type-supporting mt-1 text-slate-500 dark:text-slate-500">Portfolio experience</p></div>
+        <div><p className="type-label text-blue-600 dark:text-blue-400">Engineering Focus</p><p className="type-supporting mt-1 text-slate-500 dark:text-slate-500">Portfolio Experience</p></div>
       </div>
       <div className="site-card rounded-2xl p-6 sm:p-7">
         <h3 className="type-card-heading text-slate-950 dark:text-white">{area.title}</h3>
@@ -39,12 +39,12 @@ export function Experience() {
     <section id="experience" className="site-section border-t py-24">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
         <div ref={ref} className={`mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-          <div><p className="type-label mb-4 text-blue-600 dark:text-blue-400">Professional experience</p><h2 className="type-section-heading text-slate-950 dark:text-white">A career built around reliability.</h2></div>
+          <div><p className="type-label mb-4 text-blue-600 dark:text-blue-400">Professional Experience</p><h2 className="type-section-heading text-slate-950 dark:text-white">A career built around reliability.</h2></div>
           <p className="type-body max-w-md text-slate-600 dark:text-slate-400">Fifteen-plus years across software engineering, automation, quality and cloud delivery. The timeline below reflects the verified experience areas in this portfolio.</p>
         </div>
 
         <div className="site-inverse mb-14 rounded-2xl p-7 sm:p-9">
-          <div className="mb-7 flex items-center gap-3 text-slate-300"><Briefcase size={18} className="text-blue-400" /><span className="type-label">Measured impact</span></div>
+          <div className="mb-7 flex items-center gap-3 text-slate-300"><Briefcase size={18} className="text-blue-400" /><span className="type-label">Measured Impact</span></div>
           <div className="grid gap-8 sm:grid-cols-2">
             {keyAchievements.map((achievement) => { const Icon = achievement.icon; return <div key={achievement.label} className="flex items-center gap-4"><div className="rounded-xl bg-blue-950/70 p-3 text-blue-400"><Icon size={23} /></div><div><p className="text-3xl font-bold text-white">{achievement.metric}</p><p className="mt-1 text-sm text-slate-400">{achievement.label}</p></div></div>; })}
           </div>

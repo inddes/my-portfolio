@@ -38,7 +38,7 @@ export function Skills() {
     <section id="skills" className="site-section-muted border-t py-24">
       <div className="mx-auto max-w-[1200px] px-6 sm:px-8 lg:px-10">
         <div ref={ref} className={`mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
-          <div><p className="type-label mb-4 text-blue-600 dark:text-blue-400">Core expertise</p><h2 className="type-section-heading text-slate-950 dark:text-white">A breadth of engineering. A focus on AI.</h2></div>
+          <div><p className="type-label mb-4 text-blue-600 dark:text-blue-400">Core Expertise</p><h2 className="type-section-heading text-slate-950 dark:text-white">A breadth of engineering. A focus on AI.</h2></div>
           <p className="type-body max-w-md text-slate-600 dark:text-slate-400">Fifteen-plus years of engineering experience, now applied to Generative AI and intelligent applications.</p>
         </div>
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{skillCategories.map((category, index) => <ExpertiseCard key={category.title} category={category} index={index} />)}</div>

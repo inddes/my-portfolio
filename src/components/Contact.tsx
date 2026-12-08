@@ -35,7 +35,7 @@ export function Contact() {
         <div ref={ref} className={`transition-all duration-700 ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'}`}>
           <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="max-w-3xl">
-              <p className="type-label mb-4 text-blue-600 dark:text-blue-400">Get in touch</p>
+              <p className="type-label mb-4 text-blue-600 dark:text-blue-400">Get In Touch</p>
               <h2 className="type-section-heading mb-4 text-slate-950 dark:text-white">Let&rsquo;s Connect</h2>
               <p className="type-body text-slate-600 dark:text-slate-300">
                 I&rsquo;m open to AI Engineering and Generative AI opportunities. I&rsquo;d welcome the opportunity to discuss how my engineering experience could contribute to your team.

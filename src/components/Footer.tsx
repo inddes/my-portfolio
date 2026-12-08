@@ -39,7 +39,7 @@ export function Footer() {
           </div>
 
           <div>
-            <p className="type-label text-slate-500 dark:text-slate-400">Available for</p>
+            <p className="type-label text-slate-500 dark:text-slate-400">Available For</p>
             <p className="type-supporting mt-5 text-slate-600 dark:text-slate-400">AI engineering, Generative AI applications and intelligent workflow opportunities.</p>
             <button onClick={() => scrollToSection('contact')} className="type-button mt-5 inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300">Start a conversation <ArrowUpRight size={16} /></button>
           </div>
